@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모리 · Mori Photo Diary</title>
+<meta name="description" content="좋아하는 사진에 짧은 글을 남겨 보세요. 하루하루가 모여 나만의 사진 달력이 돼요.">
+<link rel="canonical" href="https://nkstudio-manager.github.io/mori/app/">
+<meta property="og:title" content="모리 · Mori Photo Diary">
+<meta property="og:description" content="좋아하는 사진에 짧은 글을 남겨 보세요. 하루하루가 모여 나만의 사진 달력이 돼요.">
+<meta property="og:url" content="https://nkstudio-manager.github.io/mori/app/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nkstudio-manager.github.io/mori/img/feature.png">
+<link rel="icon" type="image/png" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../mori.js"></script>
+</head>
+<body class="home">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="leaf" viewBox="0 0 30 32">
+    <path d="M5 26C0 8 18 11 26 3c1 14-4 24-18 22" fill="#94b684"/>
+    <path d="M2 30q5-11 18-18" stroke-width="1.8"/>
+  </symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M4 3q0-1 1.5-.3l15 8.6q1 .7 0 1.4l-15 8.6Q4 22 4 21ZM4.5 3l12.4 11.8m-12.4 6.1L16.9 9.2"/></symbol>
+  <symbol id="lock" viewBox="0 0 34 38"><rect x="5" y="15" width="24" height="19" rx="5"/><path d="M10 15v-5a7 7 0 0 1 14 0v5m-7 7v5"/><circle cx="17" cy="22" r="1"/></symbol>
+  <symbol id="sprig" viewBox="0 0 120 135">
+    <g stroke="#72916b" fill="none" stroke-width="1.8" stroke-linecap="round">
+      <path d="M12 129Q90 85 87 8m-56 108q8-16 4-50m4 43q22-10 50-6M61 86q7-21 3-40M72 66q11-6 27-14"/>
+      <g stroke="none">
+        <path fill="#759775" d="M39 99C33 80 7 82 17 51c27 16 25 29 22 48Z"/>
+        <path fill="#91ac78" d="M52 105q22-13 51-1-19 19-51 1"/>
+        <path fill="#7e9c7a" d="M64 69C60 48 39 48 46 24q24 9 18 45Z"/>
+        <path fill="#668d69" d="M76 63C85 46 95 39 115 40Q101 63 76 63Z"/>
+        <path fill="#9eae7e" d="M85 38Q78 13 99 0q10 20-14 38Z"/>
+      </g>
+      <path stroke="#c7d4b3" d="M35 87 23 65m36-21-8-12m38-6 8-17M89 55l16-10m-42 60 25 1"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="wrap"><a class="brand" href="./">Mori<svg class="icon" aria-hidden="true"><use href="#leaf"/></svg></a>
+<nav><a class="cross" href="../">개인정보 처리방침</a>
+<label hidden><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><select aria-label="Language"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="zh" lang="zh-Hant">繁體中文</option><option value="es" lang="es">Español</option><option value="pt" lang="pt">Português</option><option value="fr" lang="fr">Français</option><option value="id" lang="id">Bahasa Indonesia</option><option value="de" lang="de">Deutsch</option><option value="th" lang="th">ไทย</option><option value="vi" lang="vi">Tiếng Việt</option></select><svg class="icon" aria-hidden="true"><use href="#down"/></svg></label></nav></header>
+<noscript><nav class="wrap"><a href="#ko" lang="ko">한국어</a> <a href="#en" lang="en">English</a> <a href="#ja" lang="ja">日本語</a> <a href="#zh" lang="zh-Hant">繁體中文</a> <a href="#es" lang="es">Español</a> <a href="#pt" lang="pt">Português</a> <a href="#fr" lang="fr">Français</a> <a href="#id" lang="id">Bahasa Indonesia</a> <a href="#de" lang="de">Deutsch</a> <a href="#th" lang="th">ไทย</a> <a href="#vi" lang="vi">Tiếng Việt</a></nav><style>.sample,.option .icon,.tile{pointer-events:none}.sample{display:none}</style></noscript>
+<main>
+<article id="ko" lang="ko" data-label="언어 선택" data-link="../#ko" data-nav="개인정보 처리방침" data-title="모리 · 사진 일기">
+      <div class="hero wrap">
+        <div class="pitch">
+          <h1><span>사진 한 장에</span><span>오늘을 담아요</span></h1>
+          <p>좋아하는 사진에 짧은 글을 남겨 보세요. 하루하루가 모여 나만의 사진 달력이 돼요.</p>
+          <button type="button" class="sample"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>일기 펼쳐보기<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="status"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Google Play 출시 준비 중</div>
+        </div>
+        <div class="scene">
+          <div class="album" role="group" aria-label="5월의 사진 일기">
+            <div class="month"><em>May</em><small>2026</small><span class="grass"></span></div>
+            <div class="grid"><button type="button" class="tile image p3" data-index="0" data-photo="3"
+              data-title="초록빛 산책" data-note="조금 멀어도 나무 그늘이 긴 길로 돌아왔다. 집에 닿을 때까지 어깨에 햇살이 아른거렸다." data-day="7" aria-label="7 · 초록빛 산책"><span>7</span></button><button type="button" class="tile image p0" data-index="1" data-photo="0"
+              data-title="햇살 한 조각" data-note="이불 위 가장 따뜻한 자리를 먼저 차지했다. 새근새근 숨소리를 듣다가 나도 잠이 들었다." data-day="8" aria-label="8 · 햇살 한 조각"><span>8</span></button><button type="button" class="tile image p4" data-index="2" data-photo="4"
+              data-title="고개를 들면" data-note="바람이 잠깐 멈춘 사이, 꽃 세 송이와 눈이 마주쳤다." data-day="9" aria-label="9 · 고개를 들면"><span>9</span></button><button type="button" class="tile image p2" data-index="3" data-photo="2"
+              data-title="느긋한 아침" data-note="하트가 아까워서 가장자리부터 한 모금씩 마셨다." data-day="14" aria-label="14 · 느긋한 아침"><span>14</span></button><button type="button" class="tile image p6" data-index="4" data-photo="6"
+              data-title="등대까지" data-note="버스에서 내리자마자 바다 냄새가 났다. 하얀 등대까지 파도 소리를 따라 걸었다." data-day="15" aria-label="15 · 등대까지"><span>15</span></button><button type="button" class="tile image p1" data-index="5" data-photo="1"
+              data-title="강변의 저녁" data-note="다리 위로 해가 천천히 내려왔다. 놓친 버스 덕분에 본 풍경." data-day="16" aria-label="16 · 강변의 저녁"><span>16</span></button></div>
+          </div>
+          <svg class="sprig" viewBox="0 0 120 135" aria-hidden="true"><use href="#sprig"/></svg>
+        </div>
+      </div>
+      <div class="tour"><div class="wrap tour-body">
+        <div class="features">
+          <h2>모리 둘러보기</h2>
+          <div role="group" aria-label="모리 둘러보기"><button type="button" class="option" aria-pressed="true" data-screen="calendar">
+              <span class="index">01</span><span><b>사진으로 채우는 달력</b><span class="detail">일기를 남긴 날마다 달력에 사진이 놓이고, 달력 위에는 잔디가 한 칸씩 자라요.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="detail">
+              <span class="index">02</span><span><b>그날의 날씨와 기분까지</b><span class="detail">사진만 남겨도, 글만 써도 좋아요. 짧은 글에 날씨와 기분을 곁들이고 일기 한 장을 이미지로 공유해 보세요.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="report">
+              <span class="index">03</span><span><b>한 달을 돌아보는 리포트</b><span class="detail">이번 달에 기록한 날과 사진 수를 확인하고, 매주 얼마나 자주 일기를 썼는지 살펴보세요.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="search">
+              <span class="index">04</span><span><b>한 단어로 찾는 하루</b><span class="detail">날짜가 가물가물해도 괜찮아요. 제목이나 본문에 썼던 단어로 지난 일기를 찾을 수 있어요.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+        <div class="preview">
+          <img src="../img/calendar.webp" width="1350" height="2400" loading="lazy" alt="사진으로 채우는 달력">
+        </div>
+      </div></div>
+      <div class="safe wrap">
+        <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
+        <h2>나의 기록은 내 기기에</h2>
+        <p>회원가입 없이 시작하세요. 일기와 사진은 기기에 저장되고, 기기 인증으로 앱을 잠글 수 있어요. 휴대폰을 바꾸거나 앱을 지우기 전에는 비밀번호로 보호한 백업 파일을 앱 밖에 보관해 주세요.</p>
+        <small>만 13세 이상 · 무료 버전 광고 포함 · Mori Pro 선택 구매</small>
+      </div>
+      <dialog aria-label="5월의 사진 일기">
+        <div class="entry">
+          <div class="image"></div>
+          <button type="button" class="close" aria-label="닫기" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+          <div class="entry-text" aria-live="polite"><time></time><h2></h2><p></p></div>
+          <div class="pager"><button type="button" aria-label="이전 일기"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span dir="ltr"></span><button type="button" aria-label="다음 일기"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+      </dialog>
+      <footer class="wrap"><span>© NK STUDIO</span><a href="../#ko">개인정보 처리방침</a>
+        <a href="mailto:nkstudio.manager@gmail.com">nkstudio.manager@gmail.com</a><a class="top" href="#ko" aria-label="맨 위로"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+    </article>
+<article id="en" lang="en" data-label="Choose language" data-link="../#en" data-nav="Privacy policy" data-title="Mori · Photo diary">
+      <div class="hero wrap">
+        <div class="pitch">
+          <h1><span>Your day,</span><span>in a photo</span></h1>
+          <p>Add a few words to a photo you love. Day by day, your calendar fills with memories.</p>
+          <button type="button" class="sample"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Open a diary entry<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="status"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Coming to Google Play</div>
+        </div>
+        <div class="scene">
+          <div class="album" role="group" aria-label="A photo diary for May">
+            <div class="month"><em>May</em><small>2026</small><span class="grass"></span></div>
+            <div class="grid"><button type="button" class="tile image p3" data-index="0" data-photo="3"
+              data-title="The leafy way home" data-note="I took the long way home under the trees. Sunlight danced on my shoulders all the way to the door." data-day="7" aria-label="7 · The leafy way home"><span>7</span></button><button type="button" class="tile image p0" data-index="1" data-photo="0"
+              data-title="A patch of sunlight" data-note="Someone got to the warmest spot on the blanket first. I listened to that soft breathing until I fell asleep too." data-day="8" aria-label="8 · A patch of sunlight"><span>8</span></button><button type="button" class="tile image p4" data-index="2" data-photo="4"
+              data-title="Looking up" data-note="For a moment the wind stopped. Three flowers looked right back at me." data-day="9" aria-label="9 · Looking up"><span>9</span></button><button type="button" class="tile image p2" data-index="3" data-photo="2"
+              data-title="A slow morning" data-note="I sipped around the edges so I could keep the heart a little longer." data-day="14" aria-label="14 · A slow morning"><span>14</span></button><button type="button" class="tile image p6" data-index="4" data-photo="6"
+              data-title="To the lighthouse" data-note="I could smell the sea as soon as I stepped off the bus. I followed the sound of waves to the white lighthouse." data-day="15" aria-label="15 · To the lighthouse"><span>15</span></button><button type="button" class="tile image p1" data-index="5" data-photo="1"
+              data-title="Evening by the river" data-note="The sun sank slowly over the bridge. A view I owe to a missed bus." data-day="16" aria-label="16 · Evening by the river"><span>16</span></button></div>
+          </div>
+          <svg class="sprig" viewBox="0 0 120 135" aria-hidden="true"><use href="#sprig"/></svg>
+        </div>
+      </div>
+      <div class="tour"><div class="wrap tour-body">
+        <div class="features">
+          <h2>A look inside Mori</h2>
+          <div role="group" aria-label="A look inside Mori"><button type="button" class="option" aria-pressed="true" data-screen="calendar">
+              <span class="index">01</span><span><b>A calendar of photos</b><span class="detail">Photos fill the dates you write about. A little more grass grows above the calendar with every day you record.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="detail">
+              <span class="index">02</span><span><b>Weather, mood and a few words</b><span class="detail">Keep a photo, a note or both. Add the weather and your mood, then share the entry as an image.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="report">
+              <span class="index">03</span><span><b>Your month in review</b><span class="detail">See how many days and photos you captured, and how often you wrote each week.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="search">
+              <span class="index">04</span><span><b>Find a day with a word</b><span class="detail">Forgot the date? Search for a word from a title or an entry to find your way back.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+        <div class="preview">
+          <img src="../img/calendar.webp" width="1350" height="2400" loading="lazy" alt="A calendar of photos">
+        </div>
+      </div></div>
+      <div class="safe wrap">
+        <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
+        <h2>Your diary stays on your device</h2>
+        <p>Start without an account. Entries and photos are stored on your device. You can lock Mori with device authentication. Before switching phones or uninstalling the app, save a password-protected backup outside Mori.</p>
+        <small>Ages 13+ · Ads in the free version · Optional Mori Pro purchases</small>
+      </div>
+      <dialog aria-label="A photo diary for May">
+        <div class="entry">
+          <div class="image"></div>
+          <button type="button" class="close" aria-label="Close" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+          <div class="entry-text" aria-live="polite"><time></time><h2></h2><p></p></div>
+          <div class="pager"><button type="button" aria-label="Previous entry"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span dir="ltr"></span><button type="button" aria-label="Next entry"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+      </dialog>
+      <footer class="wrap"><span>© NK STUDIO</span><a href="../#en">Privacy policy</a>
+        <a href="mailto:nkstudio.manager@gmail.com">nkstudio.manager@gmail.com</a><a class="top" href="#en" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+    </article>
+<article id="ja" lang="ja" data-label="言語を選ぶ" data-link="../#ja" data-nav="プライバシーポリシー" data-title="Mori · 写真日記">
+      <div class="hero wrap">
+        <div class="pitch">
+          <h1><span>一枚の写真に</span><span>今日をこめて</span></h1>
+          <p>お気に入りの写真に、ひとこと添えてみませんか。日々の思い出が重なって、あなただけの写真カレンダーに。</p>
+          <button type="button" class="sample"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>日記をひらく<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="status"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Google Play で公開予定</div>
+        </div>
+        <div class="scene">
+          <div class="album" role="group" aria-label="5月の写真日記">
+            <div class="month"><em>May</em><small>2026</small><span class="grass"></span></div>
+            <div class="grid"><button type="button" class="tile image p3" data-index="0" data-photo="3"
+              data-title="木陰の帰り道" data-note="少し遠回りをして、木陰の続く道を帰った。家に着くまでずっと、肩の上で木漏れ日が揺れていた。" data-day="7" aria-label="7 · 木陰の帰り道"><span>7</span></button><button type="button" class="tile image p0" data-index="1" data-photo="0"
+              data-title="ひだまり" data-note="布団のいちばん暖かい場所には、もう先客がいた。すうすうと寝息を聞いていたら、私まで眠ってしまった。" data-day="8" aria-label="8 · ひだまり"><span>8</span></button><button type="button" class="tile image p4" data-index="2" data-photo="4"
+              data-title="顔を上げると" data-note="ふっと風がやんだ瞬間、三輪の花と目が合った。" data-day="9" aria-label="9 · 顔を上げると"><span>9</span></button><button type="button" class="tile image p2" data-index="3" data-photo="2"
+              data-title="のんびりした朝" data-note="ハートを崩すのがもったいなくて、カップの端からひと口ずつ飲んだ。" data-day="14" aria-label="14 · のんびりした朝"><span>14</span></button><button type="button" class="tile image p6" data-index="4" data-photo="6"
+              data-title="灯台まで" data-note="バスを降りたとたん、潮の香りがした。波の音をたどって、白い灯台まで歩いた。" data-day="15" aria-label="15 · 灯台まで"><span>15</span></button><button type="button" class="tile image p1" data-index="5" data-photo="1"
+              data-title="夕暮れの川辺" data-note="橋の向こうにゆっくりと日が沈んだ。バスを一本逃したおかげで出会えた景色。" data-day="16" aria-label="16 · 夕暮れの川辺"><span>16</span></button></div>
+          </div>
+          <svg class="sprig" viewBox="0 0 120 135" aria-hidden="true"><use href="#sprig"/></svg>
+        </div>
+      </div>
+      <div class="tour"><div class="wrap tour-body">
+        <div class="features">
+          <h2>Mori をのぞいてみる</h2>
+          <div role="group" aria-label="Mori をのぞいてみる"><button type="button" class="option" aria-pressed="true" data-screen="calendar">
+              <span class="index">01</span><span><b>写真で彩るカレンダー</b><span class="detail">日記を書いた日には、その日の写真が並びます。書いた日が増えるたび、カレンダーの上にはひとマスずつ草が生えます。</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="detail">
+              <span class="index">02</span><span><b>その日の天気も、気分も</b><span class="detail">写真だけでも、言葉だけでも。天気や気分を添えた日記を、一枚の画像にしてシェアできます。</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="report">
+              <span class="index">03</span><span><b>ひと月を振り返るレポート</b><span class="detail">日記を書いた日数と写真の枚数、週ごとにどれくらい書いたかがわかります。</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="search">
+              <span class="index">04</span><span><b>ひとことで、あの日へ</b><span class="detail">日付を忘れても大丈夫。タイトルや本文に書いた言葉で、読み返したい日記を探せます。</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+        <div class="preview">
+          <img src="../img/calendar.webp" width="1350" height="2400" loading="lazy" alt="写真で彩るカレンダー">
+        </div>
+      </div></div>
+      <div class="safe wrap">
+        <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
+        <h2>日記はお手元の端末に</h2>
+        <p>会員登録なしで始められます。日記と写真は端末に保存され、端末の認証機能で Mori をロックできます。機種変更やアンインストールの前に、パスワードで保護したバックアップファイルをアプリの外に保存してください。</p>
+        <small>13歳以上対象 · 無料版は広告あり · Mori Pro の購入は任意です</small>
+      </div>
+      <dialog aria-label="5月の写真日記">
+        <div class="entry">
+          <div class="image"></div>
+          <button type="button" class="close" aria-label="閉じる" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+          <div class="entry-text" aria-live="polite"><time></time><h2></h2><p></p></div>
+          <div class="pager"><button type="button" aria-label="前の日記"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span dir="ltr"></span><button type="button" aria-label="次の日記"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+      </dialog>
+      <footer class="wrap"><span>© NK STUDIO</span><a href="../#ja">プライバシーポリシー</a>
+        <a href="mailto:nkstudio.manager@gmail.com">nkstudio.manager@gmail.com</a><a class="top" href="#ja" aria-label="ページ上部へ"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+    </article>
+<article id="zh" lang="zh-Hant" data-label="選擇語言" data-link="../#zh" data-nav="隱私權政策" data-title="Mori · 照片日記">
+      <div class="hero wrap">
+        <div class="pitch">
+          <h1><span>用一張照片</span><span>留住今天</span></h1>
+          <p>挑一張喜歡的照片，寫下幾句話。一天一頁，慢慢拼成專屬於你的照片日曆。</p>
+          <button type="button" class="sample"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>翻開日記<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="status"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>即將在 Google Play 上架</div>
+        </div>
+        <div class="scene">
+          <div class="album" role="group" aria-label="五月的照片日記">
+            <div class="month"><em>May</em><small>2026</small><span class="grass"></span></div>
+            <div class="grid"><button type="button" class="tile image p3" data-index="0" data-photo="3"
+              data-title="綠蔭下的歸途" data-note="今天繞了點遠路，沿著樹蔭走回家。一路上，陽光穿過葉縫，在肩頭輕輕晃動。" data-day="7" aria-label="7 · 綠蔭下的歸途"><span>7</span></button><button type="button" class="tile image p0" data-index="1" data-photo="0"
+              data-title="一小片陽光" data-note="棉被上最暖和的角落，早就被搶走了。聽著輕輕的呼吸聲，我也跟著睡著了。" data-day="8" aria-label="8 · 一小片陽光"><span>8</span></button><button type="button" class="tile image p4" data-index="2" data-photo="4"
+              data-title="一抬頭" data-note="風停了一會兒，我和三朵花對上了眼。" data-day="9" aria-label="9 · 一抬頭"><span>9</span></button><button type="button" class="tile image p2" data-index="3" data-photo="2"
+              data-title="悠閒的早晨" data-note="捨不得弄散那顆愛心，就沿著杯緣一小口、一小口地喝。" data-day="14" aria-label="14 · 悠閒的早晨"><span>14</span></button><button type="button" class="tile image p6" data-index="4" data-photo="6"
+              data-title="走到燈塔去" data-note="一下公車就聞到海的味道。循著海浪聲，一路走到白色燈塔。" data-day="15" aria-label="15 · 走到燈塔去"><span>15</span></button><button type="button" class="tile image p1" data-index="5" data-photo="1"
+              data-title="河畔的黃昏" data-note="夕陽在橋的那頭緩緩沉下。還好錯過了那班公車，才看見這片風景。" data-day="16" aria-label="16 · 河畔的黃昏"><span>16</span></button></div>
+          </div>
+          <svg class="sprig" viewBox="0 0 120 135" aria-hidden="true"><use href="#sprig"/></svg>
+        </div>
+      </div>
+      <div class="tour"><div class="wrap tour-body">
+        <div class="features">
+          <h2>探索 Mori</h2>
+          <div role="group" aria-label="探索 Mori"><button type="button" class="option" aria-pressed="true" data-screen="calendar">
+              <span class="index">01</span><span><b>用照片填滿日曆</b><span class="detail">在日曆上，寫過日記的日子會放上當天的照片。每多記錄一天，日曆上方就會多長出一格小草。</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="detail">
+              <span class="index">02</span><span><b>記下天氣，也記下心情</b><span class="detail">照片和文字可以一起記錄，也可以只選一種。加上天氣和心情，還能把整篇日記製成圖片分享。</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="report">
+              <span class="index">03</span><span><b>回顧這一個月</b><span class="detail">看看這個月記錄了幾天、留下幾張照片，也能一週一週回顧自己寫日記的頻率。</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="search">
+              <span class="index">04</span><span><b>用一個詞找回那一天</b><span class="detail">忘了日期也沒關係。只要記得標題或內文裡的一個詞，就能搜尋過去的日記。</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+        <div class="preview">
+          <img src="../img/calendar.webp" width="1350" height="2400" loading="lazy" alt="用照片填滿日曆">
+        </div>
+      </div></div>
+      <div class="safe wrap">
+        <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
+        <h2>你的日記，留在你的裝置裡</h2>
+        <p>不用註冊就能開始寫。日記和照片都儲存在你的裝置上，也可以用裝置的身分驗證功能鎖定 Mori。換手機或解除安裝前，請先將受密碼保護的備份檔存到 Mori 以外的位置。</p>
+        <small>適用於 13 歲以上使用者 · 免費版含廣告 · 可選購 Mori Pro</small>
+      </div>
+      <dialog aria-label="五月的照片日記">
+        <div class="entry">
+          <div class="image"></div>
+          <button type="button" class="close" aria-label="關閉" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+          <div class="entry-text" aria-live="polite"><time></time><h2></h2><p></p></div>
+          <div class="pager"><button type="button" aria-label="上一篇日記"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span dir="ltr"></span><button type="button" aria-label="下一篇日記"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+      </dialog>
+      <footer class="wrap"><span>© NK STUDIO</span><a href="../#zh">隱私權政策</a>
+        <a href="mailto:nkstudio.manager@gmail.com">nkstudio.manager@gmail.com</a><a class="top" href="#zh" aria-label="回到頁首"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+    </article>
+<article id="es" lang="es" data-label="Elegir idioma" data-link="../#es" data-nav="Privacidad" data-title="Mori · Diario de fotos">
+      <div class="hero wrap">
+        <div class="pitch">
+          <h1><span>Tu día</span><span>en una foto</span></h1>
+          <p>Escribe unas palabras junto a una foto que te encante. Día a día, tu calendario se llena de recuerdos.</p>
+          <button type="button" class="sample"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Leer una entrada<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="status"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Próximamente en Google Play</div>
+        </div>
+        <div class="scene">
+          <div class="album" role="group" aria-label="Diario de mayo en fotos">
+            <div class="month"><em>May</em><small>2026</small><span class="grass"></span></div>
+            <div class="grid"><button type="button" class="tile image p3" data-index="0" data-photo="3"
+              data-title="Bajo los árboles" data-note="Volví a casa por el camino más largo, a la sombra de los árboles. La luz del sol bailó sobre mis hombros hasta la puerta." data-day="7" aria-label="7 · Bajo los árboles"><span>7</span></button><button type="button" class="tile image p0" data-index="1" data-photo="0"
+              data-title="Un rayito de sol" data-note="Alguien se me adelantó y se quedó con el rincón más cálido de la manta. Me dormí escuchando su respiración tranquila." data-day="8" aria-label="8 · Un rayito de sol"><span>8</span></button><button type="button" class="tile image p4" data-index="2" data-photo="4"
+              data-title="Al levantar la vista" data-note="Por un instante se calmó el viento. Tres flores me devolvieron la mirada." data-day="9" aria-label="9 · Al levantar la vista"><span>9</span></button><button type="button" class="tile image p2" data-index="3" data-photo="2"
+              data-title="Una mañana sin prisa" data-note="Bebí a sorbitos por el borde de la taza para que el corazón durara un poco más." data-day="14" aria-label="14 · Una mañana sin prisa"><span>14</span></button><button type="button" class="tile image p6" data-index="4" data-photo="6"
+              data-title="Hasta el faro" data-note="En cuanto bajé del autobús, me llegó el olor a mar. Seguí el sonido de las olas hasta el faro blanco." data-day="15" aria-label="15 · Hasta el faro"><span>15</span></button><button type="button" class="tile image p1" data-index="5" data-photo="1"
+              data-title="La tarde junto al río" data-note="El sol bajaba despacio sobre el puente. Si no hubiera perdido el autobús, me habría perdido este atardecer." data-day="16" aria-label="16 · La tarde junto al río"><span>16</span></button></div>
+          </div>
+          <svg class="sprig" viewBox="0 0 120 135" aria-hidden="true"><use href="#sprig"/></svg>
+        </div>
+      </div>
+      <div class="tour"><div class="wrap tour-body">
+        <div class="features">
+          <h2>Descubre Mori</h2>
+          <div role="group" aria-label="Descubre Mori"><button type="button" class="option" aria-pressed="true" data-screen="calendar">
+              <span class="index">01</span><span><b>Un calendario de fotos</b><span class="detail">Tus fotos ocupan su lugar en el calendario. Cada día que escribes, la hierba que lo corona crece un poco más.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="detail">
+              <span class="index">02</span><span><b>El tiempo y tu ánimo</b><span class="detail">Guarda una foto, unas palabras o ambas cosas. Añade qué tiempo hacía y cómo te sentías, y comparte la entrada como imagen.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="report">
+              <span class="index">03</span><span><b>Tu mes de un vistazo</b><span class="detail">Descubre cuántos días registraste, cuántas fotos guardaste y con qué frecuencia escribiste cada semana.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="search">
+              <span class="index">04</span><span><b>Una palabra, un día</b><span class="detail">¿No recuerdas la fecha? Busca una palabra del título o del texto para volver a ese día.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+        <div class="preview">
+          <img src="../img/calendar.webp" width="1350" height="2400" loading="lazy" alt="Un calendario de fotos">
+        </div>
+      </div></div>
+      <div class="safe wrap">
+        <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
+        <h2>Tu diario se queda en tu dispositivo</h2>
+        <p>Empieza sin crear una cuenta. Tus entradas y fotos se guardan en tu dispositivo. Puedes bloquear Mori con el método de autenticación de tu teléfono. Antes de cambiar de teléfono o desinstalar la aplicación, guarda fuera de Mori una copia de seguridad protegida con contraseña.</p>
+        <small>A partir de 13 años · Versión gratuita con anuncios · Compra opcional de Mori Pro</small>
+      </div>
+      <dialog aria-label="Diario de mayo en fotos">
+        <div class="entry">
+          <div class="image"></div>
+          <button type="button" class="close" aria-label="Cerrar" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+          <div class="entry-text" aria-live="polite"><time></time><h2></h2><p></p></div>
+          <div class="pager"><button type="button" aria-label="Entrada anterior"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span dir="ltr"></span><button type="button" aria-label="Entrada siguiente"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+      </dialog>
+      <footer class="wrap"><span>© NK STUDIO</span><a href="../#es">Privacidad</a>
+        <a href="mailto:nkstudio.manager@gmail.com">nkstudio.manager@gmail.com</a><a class="top" href="#es" aria-label="Volver arriba"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+    </article>
+<article id="pt" lang="pt" data-label="Escolher idioma" data-link="../#pt" data-nav="Privacidade" data-title="Mori · Diário de fotos">
+      <div class="hero wrap">
+        <div class="pitch">
+          <h1><span>Seu dia</span><span>em uma foto</span></h1>
+          <p>Escreva algumas palavras junto de uma foto que você adora. Dia após dia, seu calendário se enche de lembranças.</p>
+          <button type="button" class="sample"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Abrir uma página<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="status"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Em breve no Google Play</div>
+        </div>
+        <div class="scene">
+          <div class="album" role="group" aria-label="Diário de maio em fotos">
+            <div class="month"><em>May</em><small>2026</small><span class="grass"></span></div>
+            <div class="grid"><button type="button" class="tile image p3" data-index="0" data-photo="3"
+              data-title="À sombra das árvores" data-note="Voltei para casa pelo caminho mais longo, à sombra das árvores. A luz do sol dançou nos meus ombros até a porta." data-day="7" aria-label="7 · À sombra das árvores"><span>7</span></button><button type="button" class="tile image p0" data-index="1" data-photo="0"
+              data-title="Um cantinho de sol" data-note="Alguém chegou primeiro ao lugar mais quentinho da coberta. Fiquei ouvindo aquela respiração tranquila até pegar no sono também." data-day="8" aria-label="8 · Um cantinho de sol"><span>8</span></button><button type="button" class="tile image p4" data-index="2" data-photo="4"
+              data-title="Olhei para cima" data-note="Por um instante, o vento parou. Três flores me olharam de volta." data-day="9" aria-label="9 · Olhei para cima"><span>9</span></button><button type="button" class="tile image p2" data-index="3" data-photo="2"
+              data-title="Manhã sem pressa" data-note="Fui tomando pequenos goles pela beiradinha da xícara para o coração durar um pouco mais." data-day="14" aria-label="14 · Manhã sem pressa"><span>14</span></button><button type="button" class="tile image p6" data-index="4" data-photo="6"
+              data-title="Até o farol" data-note="Assim que desci do ônibus, senti o cheiro do mar. Segui o som das ondas até o farol branco." data-day="15" aria-label="15 · Até o farol"><span>15</span></button><button type="button" class="tile image p1" data-index="5" data-photo="1"
+              data-title="À beira do rio" data-note="O sol descia devagar sobre a ponte. Se eu não tivesse perdido o ônibus, teria perdido essa vista." data-day="16" aria-label="16 · À beira do rio"><span>16</span></button></div>
+          </div>
+          <svg class="sprig" viewBox="0 0 120 135" aria-hidden="true"><use href="#sprig"/></svg>
+        </div>
+      </div>
+      <div class="tour"><div class="wrap tour-body">
+        <div class="features">
+          <h2>Conheça o Mori</h2>
+          <div role="group" aria-label="Conheça o Mori"><button type="button" class="option" aria-pressed="true" data-screen="calendar">
+              <span class="index">01</span><span><b>Um calendário de fotos</b><span class="detail">Cada foto ganha seu lugar no calendário. A cada dia que você registra, a grama no topo cresce um pouquinho.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="detail">
+              <span class="index">02</span><span><b>O clima e seu humor</b><span class="detail">Guarde uma foto, um texto ou os dois. Conte como estava o tempo e como você se sentia. Depois, compartilhe a página como imagem.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="report">
+              <span class="index">03</span><span><b>Seu mês em resumo</b><span class="detail">Veja quantos dias você registrou, quantas fotos guardou e com que frequência escreveu a cada semana.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="search">
+              <span class="index">04</span><span><b>Uma palavra, um dia</b><span class="detail">Esqueceu a data? Busque uma palavra do título ou do texto para voltar àquele dia.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+        <div class="preview">
+          <img src="../img/calendar.webp" width="1350" height="2400" loading="lazy" alt="Um calendário de fotos">
+        </div>
+      </div></div>
+      <div class="safe wrap">
+        <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
+        <h2>Seu diário fica no seu dispositivo</h2>
+        <p>Comece sem criar uma conta. Suas anotações e fotos ficam salvas no dispositivo. Você pode bloquear o Mori com a autenticação do celular. Antes de trocar de celular ou desinstalar o aplicativo, guarde um backup protegido por senha fora do Mori.</p>
+        <small>A partir de 13 anos · Versão gratuita com anúncios · Compra opcional do Mori Pro</small>
+      </div>
+      <dialog aria-label="Diário de maio em fotos">
+        <div class="entry">
+          <div class="image"></div>
+          <button type="button" class="close" aria-label="Fechar" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+          <div class="entry-text" aria-live="polite"><time></time><h2></h2><p></p></div>
+          <div class="pager"><button type="button" aria-label="Página anterior"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span dir="ltr"></span><button type="button" aria-label="Próxima página"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+      </dialog>
+      <footer class="wrap"><span>© NK STUDIO</span><a href="../#pt">Privacidade</a>
+        <a href="mailto:nkstudio.manager@gmail.com">nkstudio.manager@gmail.com</a><a class="top" href="#pt" aria-label="Voltar ao topo"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+    </article>
+<article id="fr" lang="fr" data-label="Choisir la langue" data-link="../#fr" data-nav="Confidentialité" data-title="Mori · Journal photo">
+      <div class="hero wrap">
+        <div class="pitch">
+          <h1><span>Votre journée</span><span>en une photo</span></h1>
+          <p>Glissez quelques mots sous une photo que vous aimez. Jour après jour, votre calendrier se remplit de souvenirs.</p>
+          <button type="button" class="sample"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Lire une page<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="status"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Bientôt sur Google Play</div>
+        </div>
+        <div class="scene">
+          <div class="album" role="group" aria-label="Journal photo de mai">
+            <div class="month"><em>May</em><small>2026</small><span class="grass"></span></div>
+            <div class="grid"><button type="button" class="tile image p3" data-index="0" data-photo="3"
+              data-title="À l’ombre des arbres" data-note="Pour rentrer, j’ai fait un détour à l’ombre des arbres. Le soleil a dansé sur mes épaules jusqu’à la porte." data-day="7" aria-label="7 · À l’ombre des arbres"><span>7</span></button><button type="button" class="tile image p0" data-index="1" data-photo="0"
+              data-title="Un coin de soleil" data-note="La place la plus chaude de la couverture était déjà prise. À force d’écouter ce souffle paisible, j’ai fini par m’endormir aussi." data-day="8" aria-label="8 · Un coin de soleil"><span>8</span></button><button type="button" class="tile image p4" data-index="2" data-photo="4"
+              data-title="En levant les yeux" data-note="Le vent est tombé un instant. J’ai croisé le regard de trois fleurs." data-day="9" aria-label="9 · En levant les yeux"><span>9</span></button><button type="button" class="tile image p2" data-index="3" data-photo="2"
+              data-title="Un matin au ralenti" data-note="J’ai bu à petites gorgées au bord de la tasse pour garder le cœur encore un peu." data-day="14" aria-label="14 · Un matin au ralenti"><span>14</span></button><button type="button" class="tile image p6" data-index="4" data-photo="6"
+              data-title="Jusqu’au phare" data-note="Dès la descente du bus, j’ai senti l’air marin. J’ai suivi le bruit des vagues jusqu’au phare blanc." data-day="15" aria-label="15 · Jusqu’au phare"><span>15</span></button><button type="button" class="tile image p1" data-index="5" data-photo="1"
+              data-title="Au bord de l’eau" data-note="Le soleil descendait doucement au-dessus du pont. Un spectacle que je dois à un bus raté." data-day="16" aria-label="16 · Au bord de l’eau"><span>16</span></button></div>
+          </div>
+          <svg class="sprig" viewBox="0 0 120 135" aria-hidden="true"><use href="#sprig"/></svg>
+        </div>
+      </div>
+      <div class="tour"><div class="wrap tour-body">
+        <div class="features">
+          <h2>Découvrir Mori</h2>
+          <div role="group" aria-label="Découvrir Mori"><button type="button" class="option" aria-pressed="true" data-screen="calendar">
+              <span class="index">01</span><span><b>Un calendrier en photos</b><span class="detail">Vos photos trouvent leur place dans le calendrier. À chaque journée racontée, l’herbe pousse un peu plus juste au-dessus.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="detail">
+              <span class="index">02</span><span><b>La météo et votre humeur</b><span class="detail">Gardez une photo, quelques mots ou les deux. Ajoutez la météo et votre humeur, puis partagez la page sous forme d’image.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="report">
+              <span class="index">03</span><span><b>Votre mois en un coup d’œil</b><span class="detail">Retrouvez le nombre de jours racontés et de photos enregistrées, ainsi que votre rythme d’écriture semaine par semaine.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="search">
+              <span class="index">04</span><span><b>Un mot pour retrouver un jour</b><span class="detail">Vous avez oublié la date ? Recherchez un mot du titre ou du texte pour retrouver cette journée.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+        <div class="preview">
+          <img src="../img/calendar.webp" width="1350" height="2400" loading="lazy" alt="Un calendrier en photos">
+        </div>
+      </div></div>
+      <div class="safe wrap">
+        <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
+        <h2>Votre journal reste sur votre appareil</h2>
+        <p>Commencez sans créer de compte. Vos notes et vos photos restent sur votre appareil. Vous pouvez verrouiller Mori avec le système d’authentification de votre téléphone. Avant de changer de téléphone ou de désinstaller l’application, conservez une sauvegarde protégée par mot de passe en dehors de Mori.</p>
+        <small>Dès 13 ans · Publicité dans la version gratuite · Achat facultatif de Mori Pro</small>
+      </div>
+      <dialog aria-label="Journal photo de mai">
+        <div class="entry">
+          <div class="image"></div>
+          <button type="button" class="close" aria-label="Fermer" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+          <div class="entry-text" aria-live="polite"><time></time><h2></h2><p></p></div>
+          <div class="pager"><button type="button" aria-label="Page précédente"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span dir="ltr"></span><button type="button" aria-label="Page suivante"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+      </dialog>
+      <footer class="wrap"><span>© NK STUDIO</span><a href="../#fr">Confidentialité</a>
+        <a href="mailto:nkstudio.manager@gmail.com">nkstudio.manager@gmail.com</a><a class="top" href="#fr" aria-label="Retour en haut"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+    </article>
+<article id="id" lang="id" data-label="Pilih bahasa" data-link="../#id" data-nav="Kebijakan Privasi" data-title="Mori · Buku harian foto">
+      <div class="hero wrap">
+        <div class="pitch">
+          <h1><span>Harimu</span><span>dalam satu foto</span></h1>
+          <p>Tambahkan beberapa kata pada foto favoritmu. Hari demi hari, kalendermu terisi kenangan.</p>
+          <button type="button" class="sample"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Buka satu catatan<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="status"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Segera hadir di Google Play</div>
+        </div>
+        <div class="scene">
+          <div class="album" role="group" aria-label="Catatan foto bulan Mei">
+            <div class="month"><em>May</em><small>2026</small><span class="grass"></span></div>
+            <div class="grid"><button type="button" class="tile image p3" data-index="0" data-photo="3"
+              data-title="Di bawah pepohonan" data-note="Aku pulang memutar lewat jalan yang teduh. Bercak cahaya menari di bahuku sampai di depan pintu rumah." data-day="7" aria-label="7 · Di bawah pepohonan"><span>7</span></button><button type="button" class="tile image p0" data-index="1" data-photo="0"
+              data-title="Seberkas cahaya" data-note="Sudah ada yang lebih dulu menempati sudut terhangat di atas selimut. Kudengarkan suara napasnya yang lembut sampai aku pun terlelap." data-day="8" aria-label="8 · Seberkas cahaya"><span>8</span></button><button type="button" class="tile image p4" data-index="2" data-photo="4"
+              data-title="Saat menengadah" data-note="Angin berhenti sejenak. Tiga kuntum bunga menatapku balik." data-day="9" aria-label="9 · Saat menengadah"><span>9</span></button><button type="button" class="tile image p2" data-index="3" data-photo="2"
+              data-title="Pagi yang santai" data-note="Kuseruput kopiku sedikit demi sedikit dari tepi cangkir supaya bentuk hati itu bertahan lebih lama." data-day="14" aria-label="14 · Pagi yang santai"><span>14</span></button><button type="button" class="tile image p6" data-index="4" data-photo="6"
+              data-title="Menuju mercusuar" data-note="Begitu turun dari bus, langsung tercium aroma laut. Aku mengikuti suara ombak sampai ke mercusuar putih." data-day="15" aria-label="15 · Menuju mercusuar"><span>15</span></button><button type="button" class="tile image p1" data-index="5" data-photo="1"
+              data-title="Senja di tepi sungai" data-note="Matahari perlahan tenggelam di balik jembatan. Untung tadi aku ketinggalan bus, jadi bisa melihat senja ini." data-day="16" aria-label="16 · Senja di tepi sungai"><span>16</span></button></div>
+          </div>
+          <svg class="sprig" viewBox="0 0 120 135" aria-hidden="true"><use href="#sprig"/></svg>
+        </div>
+      </div>
+      <div class="tour"><div class="wrap tour-body">
+        <div class="features">
+          <h2>Jelajahi Mori</h2>
+          <div role="group" aria-label="Jelajahi Mori"><button type="button" class="option" aria-pressed="true" data-screen="calendar">
+              <span class="index">01</span><span><b>Kalender penuh foto</b><span class="detail">Di kalender, setiap foto muncul sesuai tanggal catatanmu. Setiap hari yang kamu abadikan menumbuhkan sepetak rumput di atas kalender.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="detail">
+              <span class="index">02</span><span><b>Cuaca dan suasana hati</b><span class="detail">Simpan foto, tulisan, atau keduanya. Tambahkan cuaca dan suasana hatimu, lalu bagikan catatan sebagai gambar.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="report">
+              <span class="index">03</span><span><b>Kilas balik bulanan</b><span class="detail">Lihat jumlah hari dan foto yang kamu abadikan serta seberapa sering kamu menulis setiap minggu.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="search">
+              <span class="index">04</span><span><b>Cukup satu kata</b><span class="detail">Lupa tanggalnya? Cari satu kata dari judul atau isi catatan untuk menemukan kembali hari itu.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+        <div class="preview">
+          <img src="../img/calendar.webp" width="1350" height="2400" loading="lazy" alt="Kalender penuh foto">
+        </div>
+      </div></div>
+      <div class="safe wrap">
+        <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
+        <h2>Catatanmu tetap di perangkatmu</h2>
+        <p>Mulai tanpa membuat akun. Catatan dan foto tersimpan di perangkatmu. Kamu bisa mengunci Mori dengan autentikasi perangkat. Sebelum berganti ponsel atau menghapus aplikasi, simpan file cadangan yang dilindungi sandi di luar Mori.</p>
+        <small>Usia 13+ · Versi gratis berisi iklan · Pembelian Mori Pro bersifat opsional</small>
+      </div>
+      <dialog aria-label="Catatan foto bulan Mei">
+        <div class="entry">
+          <div class="image"></div>
+          <button type="button" class="close" aria-label="Tutup" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+          <div class="entry-text" aria-live="polite"><time></time><h2></h2><p></p></div>
+          <div class="pager"><button type="button" aria-label="Catatan sebelumnya"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span dir="ltr"></span><button type="button" aria-label="Catatan berikutnya"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+      </dialog>
+      <footer class="wrap"><span>© NK STUDIO</span><a href="../#id">Kebijakan Privasi</a>
+        <a href="mailto:nkstudio.manager@gmail.com">nkstudio.manager@gmail.com</a><a class="top" href="#id" aria-label="Kembali ke atas"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+    </article>
+<article id="de" lang="de" data-label="Sprache wählen" data-link="../#de" data-nav="Datenschutz" data-title="Mori · Fototagebuch">
+      <div class="hero wrap">
+        <div class="pitch">
+          <h1><span>Dein Tag</span><span>in einem Bild</span></h1>
+          <p>Schreib ein paar Worte zu einem Foto, das du liebst. Tag für Tag füllt sich dein Kalender mit Erinnerungen.</p>
+          <button type="button" class="sample"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Einen Eintrag lesen<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="status"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Bald bei Google Play</div>
+        </div>
+        <div class="scene">
+          <div class="album" role="group" aria-label="Mein Mai in Bildern">
+            <div class="month"><em>May</em><small>2026</small><span class="grass"></span></div>
+            <div class="grid"><button type="button" class="tile image p3" data-index="0" data-photo="3"
+              data-title="Unter Bäumen" data-note="Ich nahm den längeren Weg nach Hause, immer im Schatten der Bäume. Bis vor die Haustür tanzten Sonnenflecken auf meinen Schultern." data-day="7" aria-label="7 · Unter Bäumen"><span>7</span></button><button type="button" class="tile image p0" data-index="1" data-photo="0"
+              data-title="Ein Sonnenfleck" data-note="Den wärmsten Platz auf der Decke hatte sich schon jemand gesichert. Ich lauschte den leisen Atemzügen, bis auch ich einschlief." data-day="8" aria-label="8 · Ein Sonnenfleck"><span>8</span></button><button type="button" class="tile image p4" data-index="2" data-photo="4"
+              data-title="Ein Blick nach oben" data-note="Für einen Augenblick legte sich der Wind. Drei Blüten schauten mir direkt in die Augen." data-day="9" aria-label="9 · Ein Blick nach oben"><span>9</span></button><button type="button" class="tile image p2" data-index="3" data-photo="2"
+              data-title="Morgen ohne Eile" data-note="Ich trank in kleinen Schlucken am Rand entlang, damit das Herz noch ein bisschen länger blieb." data-day="14" aria-label="14 · Morgen ohne Eile"><span>14</span></button><button type="button" class="tile image p6" data-index="4" data-photo="6"
+              data-title="Zum Leuchtturm" data-note="Kaum war ich aus dem Bus gestiegen, roch es nach Meer. Ich folgte dem Rauschen der Wellen bis zum weißen Leuchtturm." data-day="15" aria-label="15 · Zum Leuchtturm"><span>15</span></button><button type="button" class="tile image p1" data-index="5" data-photo="1"
+              data-title="Abend am Fluss" data-note="Über der Brücke sank langsam die Sonne. Diesen Ausblick verdanke ich einem verpassten Bus." data-day="16" aria-label="16 · Abend am Fluss"><span>16</span></button></div>
+          </div>
+          <svg class="sprig" viewBox="0 0 120 135" aria-hidden="true"><use href="#sprig"/></svg>
+        </div>
+      </div>
+      <div class="tour"><div class="wrap tour-body">
+        <div class="features">
+          <h2>Mori entdecken</h2>
+          <div role="group" aria-label="Mori entdecken"><button type="button" class="option" aria-pressed="true" data-screen="calendar">
+              <span class="index">01</span><span><b>Dein Fotokalender</b><span class="detail">Deine Fotos erscheinen am passenden Tag im Kalender. Mit jedem Tag, den du festhältst, wächst darüber ein Stückchen Gras.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="detail">
+              <span class="index">02</span><span><b>Wetter und Stimmung</b><span class="detail">Ein Foto, ein paar Worte oder beides. Ergänze das Wetter und deine Stimmung und teile den Eintrag als Bild.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="report">
+              <span class="index">03</span><span><b>Dein Monatsrückblick</b><span class="detail">Sieh nach, wie viele Tage und Fotos du festgehalten hast und wie oft du jede Woche geschrieben hast.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="search">
+              <span class="index">04</span><span><b>Ein Wort genügt</b><span class="detail">Das Datum vergessen? Mit einem Wort aus dem Titel oder dem Text findest du den Eintrag wieder.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+        <div class="preview">
+          <img src="../img/calendar.webp" width="1350" height="2400" loading="lazy" alt="Dein Fotokalender">
+        </div>
+      </div></div>
+      <div class="safe wrap">
+        <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
+        <h2>Dein Tagebuch bleibt auf deinem Gerät</h2>
+        <p>Du kannst ohne Konto loslegen. Mori speichert Einträge und Fotos auf deinem Gerät. Du kannst Mori mit der Gerätesperre deines Handys schützen. Bevor du das Handy wechselst oder die App deinstallierst, speichere eine passwortgeschützte Sicherungskopie außerhalb von Mori.</p>
+        <small>Ab 13 Jahren · Kostenlose Version mit Werbung · Mori Pro optional erhältlich</small>
+      </div>
+      <dialog aria-label="Mein Mai in Bildern">
+        <div class="entry">
+          <div class="image"></div>
+          <button type="button" class="close" aria-label="Schließen" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+          <div class="entry-text" aria-live="polite"><time></time><h2></h2><p></p></div>
+          <div class="pager"><button type="button" aria-label="Voriger Eintrag"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span dir="ltr"></span><button type="button" aria-label="Nächster Eintrag"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+      </dialog>
+      <footer class="wrap"><span>© NK STUDIO</span><a href="../#de">Datenschutz</a>
+        <a href="mailto:nkstudio.manager@gmail.com">nkstudio.manager@gmail.com</a><a class="top" href="#de" aria-label="Nach oben"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+    </article>
+<article id="th" lang="th" data-label="เลือกภาษา" data-link="../#th" data-nav="นโยบายความเป็นส่วนตัว" data-title="Mori · ไดอารีภาพถ่าย">
+      <div class="hero wrap">
+        <div class="pitch">
+          <h1><span>เก็บวันนี้</span><span>ไว้ในภาพเดียว</span></h1>
+          <p>ลองเขียนข้อความสั้น ๆ คู่กับรูปโปรด พอผ่านไปทีละวัน ความทรงจำก็จะค่อย ๆ เติมเต็มปฏิทินภาพถ่ายของคุณ</p>
+          <button type="button" class="sample"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>เปิดอ่านไดอารี<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="status"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>เร็ว ๆ นี้บน Google Play</div>
+        </div>
+        <div class="scene">
+          <div class="album" role="group" aria-label="ไดอารีภาพถ่ายเดือนพฤษภาคม">
+            <div class="month"><em>May</em><small>2026</small><span class="grass"></span></div>
+            <div class="grid"><button type="button" class="tile image p3" data-index="0" data-photo="3"
+              data-title="ทางกลับใต้ร่มไม้" data-note="วันนี้ยอมเดินอ้อมหน่อยเพื่อกลับบ้านทางที่มีร่มไม้ตลอดสาย แสงแดดลอดใบไม้มาเต้นระยับบนไหล่จนถึงหน้าบ้าน" data-day="7" aria-label="7 · ทางกลับใต้ร่มไม้"><span>7</span></button><button type="button" class="tile image p0" data-index="1" data-photo="0"
+              data-title="แดดอุ่นมุมเล็ก ๆ" data-note="มีใครชิงจับจองมุมที่อุ่นที่สุดบนผ้าห่มไปแล้ว นอนฟังเสียงหายใจแผ่ว ๆ อยู่สักพัก ฉันก็เผลอหลับตามไปด้วย" data-day="8" aria-label="8 · แดดอุ่นมุมเล็ก ๆ"><span>8</span></button><button type="button" class="tile image p4" data-index="2" data-photo="4"
+              data-title="พอเงยหน้า" data-note="ลมหยุดพัดไปชั่วครู่ พอดีกับที่ฉันสบตากับดอกไม้สามดอก" data-day="9" aria-label="9 · พอเงยหน้า"><span>9</span></button><button type="button" class="tile image p2" data-index="3" data-photo="2"
+              data-title="เช้าที่ไม่รีบ" data-note="อยากเก็บรูปหัวใจไว้อีกสักหน่อย เลยค่อย ๆ จิบทีละนิดตรงขอบแก้ว" data-day="14" aria-label="14 · เช้าที่ไม่รีบ"><span>14</span></button><button type="button" class="tile image p6" data-index="4" data-photo="6"
+              data-title="ไปถึงประภาคาร" data-note="พอก้าวลงจากรถเมล์ก็ได้กลิ่นทะเล ฉันเดินตามเสียงคลื่นไปจนถึงประภาคารสีขาว" data-day="15" aria-label="15 · ไปถึงประภาคาร"><span>15</span></button><button type="button" class="tile image p1" data-index="5" data-photo="1"
+              data-title="เย็นริมน้ำ" data-note="ดวงอาทิตย์ค่อย ๆ ลับขอบฟ้าเหนือสะพาน ถ้าไม่ตกรถเมล์คันนั้น คงไม่ได้เห็นวิวนี้" data-day="16" aria-label="16 · เย็นริมน้ำ"><span>16</span></button></div>
+          </div>
+          <svg class="sprig" viewBox="0 0 120 135" aria-hidden="true"><use href="#sprig"/></svg>
+        </div>
+      </div>
+      <div class="tour"><div class="wrap tour-body">
+        <div class="features">
+          <h2>สำรวจ Mori</h2>
+          <div role="group" aria-label="สำรวจ Mori"><button type="button" class="option" aria-pressed="true" data-screen="calendar">
+              <span class="index">01</span><span><b>ปฏิทินที่เต็มไปด้วยภาพถ่าย</b><span class="detail">รูปถ่ายจะปรากฏบนปฏิทินตามวันที่คุณเขียนไดอารี ทุกวันที่บันทึกจะมีต้นหญ้างอกเพิ่มอีกหนึ่งช่องเหนือปฏิทิน</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="detail">
+              <span class="index">02</span><span><b>ฟ้าและใจในวันนั้น</b><span class="detail">จะเก็บแค่รูป เขียนแค่ข้อความ หรือใส่ทั้งคู่ก็ได้ เติมสภาพอากาศกับความรู้สึกของวันนั้น แล้วแชร์บันทึกเป็นภาพได้เลย</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="report">
+              <span class="index">03</span><span><b>มองย้อนดูทั้งเดือน</b><span class="detail">ดูว่าเดือนนี้คุณบันทึกไปกี่วัน เก็บรูปไว้กี่ใบ และเขียนไดอารีบ่อยแค่ไหนในแต่ละสัปดาห์</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="search">
+              <span class="index">04</span><span><b>หาวันนั้นเจอด้วยคำเดียว</b><span class="detail">จำวันที่ไม่ได้ก็ไม่เป็นไร ลองค้นหาด้วยคำที่เคยเขียนไว้ในชื่อเรื่องหรือเนื้อหาบันทึก</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+        <div class="preview">
+          <img src="../img/calendar.webp" width="1350" height="2400" loading="lazy" alt="ปฏิทินที่เต็มไปด้วยภาพถ่าย">
+        </div>
+      </div></div>
+      <div class="safe wrap">
+        <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
+        <h2>ไดอารีอยู่ในเครื่องของคุณ</h2>
+        <p>เริ่มเขียนได้โดยไม่ต้องสมัครสมาชิก บันทึกและรูปภาพจะเก็บไว้ในอุปกรณ์ของคุณ คุณล็อก Mori ได้ด้วยระบบยืนยันตัวตนของอุปกรณ์ ก่อนเปลี่ยนโทรศัพท์หรือถอนการติดตั้งแอป โปรดเก็บไฟล์สำรองที่ป้องกันด้วยรหัสผ่านไว้นอกแอป Mori</p>
+        <small>สำหรับผู้มีอายุ 13 ปีขึ้นไป · เวอร์ชันฟรีมีโฆษณา · เลือกซื้อ Mori Pro ได้</small>
+      </div>
+      <dialog aria-label="ไดอารีภาพถ่ายเดือนพฤษภาคม">
+        <div class="entry">
+          <div class="image"></div>
+          <button type="button" class="close" aria-label="ปิด" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+          <div class="entry-text" aria-live="polite"><time></time><h2></h2><p></p></div>
+          <div class="pager"><button type="button" aria-label="บันทึกก่อนหน้า"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span dir="ltr"></span><button type="button" aria-label="บันทึกถัดไป"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+      </dialog>
+      <footer class="wrap"><span>© NK STUDIO</span><a href="../#th">นโยบายความเป็นส่วนตัว</a>
+        <a href="mailto:nkstudio.manager@gmail.com">nkstudio.manager@gmail.com</a><a class="top" href="#th" aria-label="กลับขึ้นด้านบน"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+    </article>
+<article id="vi" lang="vi" data-label="Chọn ngôn ngữ" data-link="../#vi" data-nav="Quyền riêng tư" data-title="Mori · Nhật ký ảnh">
+      <div class="hero wrap">
+        <div class="pitch">
+          <h1><span>Gói hôm nay</span><span>vào một tấm ảnh</span></h1>
+          <p>Viết vài dòng bên tấm ảnh bạn yêu thích. Ngày qua ngày, cuốn lịch của bạn dần đầy ắp kỷ niệm.</p>
+          <button type="button" class="sample"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Mở một trang nhật ký<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="status"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Sắp có trên Google Play</div>
+        </div>
+        <div class="scene">
+          <div class="album" role="group" aria-label="Nhật ký ảnh tháng Năm">
+            <div class="month"><em>May</em><small>2026</small><span class="grass"></span></div>
+            <div class="grid"><button type="button" class="tile image p3" data-index="0" data-photo="3"
+              data-title="Dưới tán cây" data-note="Mình đi đường vòng về nhà để được nép dưới bóng cây. Những đốm nắng cứ nhảy nhót trên vai cho đến tận cửa." data-day="7" aria-label="7 · Dưới tán cây"><span>7</span></button><button type="button" class="tile image p0" data-index="1" data-photo="0"
+              data-title="Một vệt nắng" data-note="Có ai đó đã nhanh chân chiếm chỗ ấm nhất trên chăn. Nghe tiếng thở khe khẽ ấy, mình cũng thiếp đi lúc nào không hay." data-day="8" aria-label="8 · Một vệt nắng"><span>8</span></button><button type="button" class="tile image p4" data-index="2" data-photo="4"
+              data-title="Khi ngước nhìn" data-note="Gió lặng đi một thoáng. Mình bất chợt chạm mắt với ba bông hoa." data-day="9" aria-label="9 · Khi ngước nhìn"><span>9</span></button><button type="button" class="tile image p2" data-index="3" data-photo="2"
+              data-title="Sáng thảnh thơi" data-note="Mình nhấp từng ngụm nhỏ quanh miệng tách để giữ hình trái tim ấy thêm một chút nữa." data-day="14" aria-label="14 · Sáng thảnh thơi"><span>14</span></button><button type="button" class="tile image p6" data-index="4" data-photo="6"
+              data-title="Đến ngọn hải đăng" data-note="Vừa xuống xe buýt đã ngửi thấy mùi biển. Mình cứ thế đi theo tiếng sóng đến tận ngọn hải đăng trắng." data-day="15" aria-label="15 · Đến ngọn hải đăng"><span>15</span></button><button type="button" class="tile image p1" data-index="5" data-photo="1"
+              data-title="Chiều bên sông" data-note="Mặt trời từ từ khuất sau cây cầu. Nhờ lỡ chuyến xe buýt mà mình được ngắm cảnh này." data-day="16" aria-label="16 · Chiều bên sông"><span>16</span></button></div>
+          </div>
+          <svg class="sprig" viewBox="0 0 120 135" aria-hidden="true"><use href="#sprig"/></svg>
+        </div>
+      </div>
+      <div class="tour"><div class="wrap tour-body">
+        <div class="features">
+          <h2>Khám phá Mori</h2>
+          <div role="group" aria-label="Khám phá Mori"><button type="button" class="option" aria-pressed="true" data-screen="calendar">
+              <span class="index">01</span><span><b>Lịch đầy ắp ảnh</b><span class="detail">Ảnh hiện trên lịch vào đúng ngày bạn ghi lại. Mỗi ngày bạn viết nhật ký, thảm cỏ phía trên lịch lại xanh thêm một ô.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="detail">
+              <span class="index">02</span><span><b>Thời tiết và tâm trạng</b><span class="detail">Lưu một tấm ảnh, vài dòng chữ hoặc cả hai. Thêm thời tiết và tâm trạng rồi chia sẻ trang nhật ký dưới dạng ảnh.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="report">
+              <span class="index">03</span><span><b>Nhìn lại một tháng</b><span class="detail">Xem bạn đã ghi lại bao nhiêu ngày, lưu bao nhiêu ảnh và viết nhật ký bao nhiêu lần mỗi tuần.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="option" aria-pressed="false" data-screen="search">
+              <span class="index">04</span><span><b>Tìm lại ngày ấy</b><span class="detail">Quên ngày rồi cũng không sao. Chỉ cần tìm một từ trong tiêu đề hoặc nội dung là bạn có thể đọc lại trang nhật ký cũ.</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+        <div class="preview">
+          <img src="../img/calendar.webp" width="1350" height="2400" loading="lazy" alt="Lịch đầy ắp ảnh">
+        </div>
+      </div></div>
+      <div class="safe wrap">
+        <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
+        <h2>Nhật ký lưu trên thiết bị của bạn</h2>
+        <p>Bắt đầu ngay mà không cần tài khoản. Nhật ký và ảnh được lưu trên thiết bị của bạn. Bạn có thể khóa Mori bằng tính năng xác thực của thiết bị. Trước khi đổi điện thoại hoặc gỡ ứng dụng, hãy tạo bản sao lưu có mật khẩu bảo vệ và cất bản sao đó bên ngoài Mori.</p>
+        <small>Từ 13 tuổi · Bản miễn phí có quảng cáo · Tùy chọn mua Mori Pro</small>
+      </div>
+      <dialog aria-label="Nhật ký ảnh tháng Năm">
+        <div class="entry">
+          <div class="image"></div>
+          <button type="button" class="close" aria-label="Đóng" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+          <div class="entry-text" aria-live="polite"><time></time><h2></h2><p></p></div>
+          <div class="pager"><button type="button" aria-label="Trang trước"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span dir="ltr"></span><button type="button" aria-label="Trang sau"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+      </dialog>
+      <footer class="wrap"><span>© NK STUDIO</span><a href="../#vi">Quyền riêng tư</a>
+        <a href="mailto:nkstudio.manager@gmail.com">nkstudio.manager@gmail.com</a><a class="top" href="#vi" aria-label="Về đầu trang"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+    </article>
+</main>
+</body></html>
